@@ -1,0 +1,1395 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        }
+      },
+      "id": "04d0b8a0-78f9-4acc-b430-f958e264e977",
+      "name": "Скачать референс из папки",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        28784,
+        62976
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "8YEqzTbNc0jDfKJq",
+          "name": "Gogas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s-rq",
+              "name": "queries",
+              "type": "array",
+              "value": "={{ ['instagram carousel design aesthetic','editorial carousel layout serif','travel instagram carousel template','moody instagram post design','magazine layout instagram post','carousel design cream serif'] }}"
+            },
+            {
+              "id": "s-rp",
+              "name": "poolSize",
+              "type": "number",
+              "value": 40
+            },
+            {
+              "id": "s-rt",
+              "name": "takeCount",
+              "type": "number",
+              "value": 20
+            },
+            {
+              "id": "s-ref",
+              "name": "refFolderId",
+              "type": "string",
+              "value": "1uoPbhyoXhA3pDvAnueX8avoEg4vqRpAb"
+            },
+            {
+              "id": "s-pho",
+              "name": "photoFolderId",
+              "type": "string",
+              "value": "13IYSMi9OcZKq5rQey8Qs5a5svgvUoNPj"
+            },
+            {
+              "id": "s-cnt",
+              "name": "slideCount",
+              "type": "number",
+              "value": 6
+            },
+            {
+              "id": "s-cht",
+              "name": "chatId",
+              "type": "string",
+              "value": "1851563066"
+            },
+            {
+              "id": "s-biz",
+              "name": "business",
+              "type": "string",
+              "value": "Гостевой дом (дача) в Северной Осетии. Принимаем гостей, кормим осетинскими пирогами, возим по ущельям. Аудитория — городские люди 25-40, уставшие, ищут тишину и не хотят организованных туров."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "73e93462-3d4f-4d16-aed5-dd662ab560ae",
+      "name": "Настройки7",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        27824,
+        62352
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/automation-lab~pinterest-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "memory",
+              "value": "1024"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ searchQueries: $('Настройки7').first().json.queries, boardUrls: [], pinUrls: [], maxPins: $('Настройки7').first().json.poolSize, proxy: { useApifyProxy: true, groups: [\"RESIDENTIAL\"], countryCode: \"US\" } }) }}",
+        "options": {
+          "response": {
+            "response": {}
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "25c34f8d-3719-45c0-bc86-5f58090e0437",
+      "name": "Apify: дизайн-референсы4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        28064,
+        61888
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "TBWZjL1SNDJaX0Ld",
+          "name": "Apify key 18"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r-img",
+              "name": "imageUrl",
+              "type": "string",
+              "value": "={{ (() => { const j=$json; const cands=[]; const push=(v)=>{ if(typeof v==='string'){cands.push(v);} else if(v&&typeof v==='object'){ if(typeof v.url==='string')cands.push(v.url); if(Array.isArray(v))v.forEach(push); else Object.keys(v).forEach(k=>push(v[k])); } }; push(j.imageUrl); push(j.image); push(j.pinImageUrl); push(j.images); push(j.thumbnailUrl); push(j.image_url); const img=cands.find(u=>typeof u==='string'&&/^https?:\\/\\//i.test(u)&&/pinimg|\\.jpe?g|\\.png|\\.webp/i.test(u)); const any=cands.find(u=>typeof u==='string'&&/^https?:\\/\\//i.test(u)); return img||any||''; })() }}"
+            },
+            {
+              "id": "r-ttl",
+              "name": "title",
+              "type": "string",
+              "value": "={{ ($json.title ?? $json.alt ?? 'design ref') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11c4068c-0533-4982-a810-237052d4bab8",
+      "name": "Достать ссылки4",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        28304,
+        61888
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.imageUrl }}",
+        "options": {
+          "scope": "workflow",
+          "historySize": 5000
+        }
+      },
+      "id": "edd00024-a8b8-447b-8c9a-2f4a84a5536d",
+      "name": "Отсеять виденное4",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        28544,
+        61888
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.imageUrl }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "833160f3-3d05-42d0-b719-54a8693b106a",
+      "name": "Есть новые?4",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        28784,
+        61888
+      ]
+    },
+    {
+      "parameters": {
+        "type": "random"
+      },
+      "id": "cc8ab1b1-dc6c-4303-9a9e-a27264980ec1",
+      "name": "Перемешать4",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        29024,
+        61888
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": "={{ $('Настройки7').first().json.takeCount }}"
+      },
+      "id": "c16c5c27-1da9-404a-885e-1a149fb521cd",
+      "name": "Взять лучшие4",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        29264,
+        61888
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.imageUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "5f2543f2-8470-4cf2-8a57-50ac391f7674",
+      "name": "Скачать референс11",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        30224,
+        61888
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview",
+          "cachedResultName": "models/gemini-3-flash-preview"
+        },
+        "text": "=Это картинка из поиска «дизайн карусели для инстаграма». Годится ли она как дизайн-референс?\n\nСтавь true, если видна ЛЮБАЯ работа с оформлением: текст поверх фото, плашки, рамки, сетка из слайдов, подписи, типографика. Сомневаешься — ставь true.\nСтавь false ТОЛЬКО если это явный мусор: скриншот интерфейса приложения, мем с подписью, реклама с крупным логотипом сервиса, или совсем пустая фотография без единой надписи.\n\nОтветь ТОЛЬКО JSON:\n{\"good\": true, \"why\": \"3-6 слов\", \"style\": \"2-4 слова о характере оформления\"}",
+        "imageUrls": "={{ $json.imageUrl }}",
+        "options": {
+          "maxOutputTokens": 200
+        }
+      },
+      "id": "c4714695-c8a3-4446-81cd-809dc3fd3184",
+      "name": "Это дизайн?4",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        29504,
+        61888
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Hcmpw0cyYJPjvGRJ",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const src = $('Взять лучшие4').all();\nconst res = $input.all();\nconst out = [];\n\nfor (let i = 0; i < res.length; i++) {\n  const j = res[i].json;\n  const txt = j?.content?.parts?.[0]?.text\n    ?? j?.candidates?.[0]?.content?.parts?.[0]?.text\n    ?? j?.text ?? '';\n  const s = String(txt).replace(/```json/gi, '').replace(/```/g, '').trim();\n  const a = s.indexOf('{'), b = s.lastIndexOf('}');\n\n  // fail-open: не оценили — пропускаем дальше\n  let v = { good: true, why: 'оценка не получена', style: 'design' };\n  if (a !== -1 && b !== -1) {\n    try {\n      const p = JSON.parse(s.slice(a, b + 1));\n      v = { good: p.good !== false, why: p.why || '', style: p.style || 'design' };\n    } catch (e) {}\n  }\n\n  const url = src[i]?.json?.imageUrl || j.imageUrl || '';\n  if (!url) continue;\n  out.push({ json: { ...v, imageUrl: url } });\n}\n\nif (!out.length) throw new Error('Нет ссылок на референсы. Проверь ноду «Достать ссылки» — Apify вернул поля с другими именами?');\nreturn out;"
+      },
+      "id": "976e7156-50bb-4f44-aa96-b7f69ce193db",
+      "name": "Разобрать оценку4",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        29744,
+        61888
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.good }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3c5c5675-603d-4ec4-9457-ef3f73693b1f",
+      "name": "Только годные4",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        29984,
+        61888
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "name": "=ref-{{ ($('Разобрать оценку4').item.json.style || 'design').replace(/[^a-zA-Zа-яА-Я0-9 ]/g,'').replace(/ /g,'-').slice(0,40) }}-{{ $runIndex }}.jpg",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Настройки7').first().json.refFolderId }}"
+        },
+        "options": {}
+      },
+      "id": "562eb516-39e1-42c8-85e5-dc34f05c4225",
+      "name": "Сохранить в папку4",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        30464,
+        61888
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "8YEqzTbNc0jDfKJq",
+          "name": "Gogas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Настройки7').first().json.chatId }}",
+        "text": "=Референсы собраны: {{ $input.all().length }} шт.",
+        "additionalFields": {}
+      },
+      "id": "2648de55-8a51-410a-b943-fe28caad4cb8",
+      "name": "Отчёт о сборе4",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        30704,
+        61888
+      ],
+      "webhookId": "48107774-0000-4000-8000-00000000000a",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "p5uCTYucn36UdZdM",
+          "name": "Carousel Oss"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "gOSNkKNitLKWgzvT",
+          "mode": "list",
+          "cachedResultName": "carousel_memory",
+          "cachedResultUrl": "/projects/OLruYDgw34sjsX25/datatables/gOSNkKNitLKWgzvT"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "kind",
+              "keyValue": "STYLE"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "e62dfe89-b8da-4b41-bbb1-556a0774b63f",
+      "name": "Есть стиль-гайд?7",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        28064,
+        62800
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.payload }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "715da712-2416-485e-90e1-58fd3eaadb86",
+      "name": "Стиль уже разобран?7",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        28304,
+        62800
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview",
+          "cachedResultName": "models/gemini-3-flash-preview"
+        },
+        "text": "=Ты арт-директор. Разбери этот референс карусели как дизайнер, который будет его повторять.\n\nОпиши строго по пунктам, коротко и конкретно:\n1. ПАЛИТРА: 4-5 цветов с примерными hex. Что фон, что текст, что акцент.\n2. ШРИФТЫ: какого класса гарнитуры (антиква с высоким контрастом / гротеск / рукописная), где крупно, где мелко. Назови 2-3 РЕАЛЬНЫЕ гарнитуры, на которые это похоже.\n3. РАСКЛАДКА: где стоит заголовок, есть ли плашки и карточки, какие поля, что в углах.\n4. ПРИЁМЫ: что делает этот дизайн узнаваемым — рамки, печати, скотч, зерно, разрядка букв, что угодно.\n5. ИНТОНАЦИЯ: какое настроение создаёт.\n\nТолько то, что реально видно. Без похвал и оценок.",
+        "inputType": "binary",
+        "options": {
+          "maxOutputTokens": 700
+        }
+      },
+      "id": "a93d9c2e-c94a-452f-9b43-076557e02346",
+      "name": "Разобрать референс7",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        29024,
+        62976
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Hcmpw0cyYJPjvGRJ",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview",
+          "cachedResultName": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Ты арт-директор. Ниже — разборы референсов каруселей. Собери подробный стиль-гайд.\n\nПроект: {{ $('Настройки7').first().json.business }}\nФотографии: пейзажи Северной Осетии в золотой час, тёплый низкий свет, много неба и травы.\n\nРАЗБОРЫ:\n{{ $input.all().map(i => { const j = i.json; return j?.content?.parts?.[0]?.text ?? j?.text ?? ''; }).join('\\n\\n---\\n\\n') }}\n\nГОТОВЫЕ ДИЗАЙН-НАБОРЫ. Выбери ОДИН, который ближе всего к референсам, и работай строго внутри него. Не смешивай наборы и не выдумывай свои цвета.\n\nA. ЖУРНАЛЬНЫЙ ТЁМНЫЙ\n   шрифты: Playfair Display + Inter\n   фон #14150F · текст #E8E2D2 · акцент #B8863F · второй акцент #5C6247 · на светлом #14150F\n\nB. КРЕМОВАЯ БУМАГА\n   шрифты: Cormorant Garamond + Mulish\n   фон #E9E3D5 · текст #2A2B24 · акцент #8A6A3B · второй акцент #6B7355 · на светлом #2A2B24\n\nC. ОЛИВКОВЫЙ РЕДАКЦИОННЫЙ\n   шрифты: Bodoni Moda + Work Sans\n   фон #3D442F · текст #F2EEE3 · акцент #D6A756 · второй акцент #A8A08C · на светлом #3D442F\n\nD. ХОЛОДНАЯ ДЫМКА\n   шрифты: Spectral + IBM Plex Sans\n   фон #1C2229 · текст #EDEDE6 · акцент #C98F52 · второй акцент #7E8B92 · на светлом #1C2229\n\nE. ОХРА И ПЕСОК\n   шрифты: Lora + Manrope\n   фон #2B241C · текст #F0E6D6 · акцент #C4914A · второй акцент #8C7B62 · на светлом #2B241C\n\nТРЕБОВАНИЯ:\n— Шрифты и цвета бери ТОЛЬКО из выбранного набора выше. В fonts.display антиква из набора, в fonts.body гротеск из набора. В палитру — хексы набора.\n— В поле setName укажи букву выбранного набора и почему он подходит референсам.\n— ШЕСТЬ раскладок, радикально разных. Для каждой опиши не только ГДЕ текст, но и КАК он оформлен: разный кегль внутри одной фразы, выделенное слово курсивом или цветом, разрядка, выключка, отбивка линейкой, текст в две колонки, слово поверх слова. Текста на слайде мало — одна фраза, поэтому вся выразительность в наборе.\n— Для каждой раскладки свой акцентный цвет ИЗ ПАЛИТРЫ НАБОРА: чередуй accent, accent2, text, muted, чтобы слайды отличались по цвету, а не были одинаково бежевыми.\n— Правила цвета текста по фону: светлое небо, тёмная земля, пёстрая трава.\n\nОтвечай ТОЛЬКО валидным JSON без markdown:\n{\n  \"setName\": \"буква набора и обоснование одной строкой\",\n  \"palette\": { \"bg\": \"#hex\", \"text\": \"#hex\", \"accent\": \"#hex\", \"accent2\": \"#hex\", \"muted\": \"#hex\", \"onLight\": \"#hex\" },\n  \"fonts\": { \"display\": \"реальное название антиквы\", \"body\": \"реальное название гротеска\", \"pairingNote\": \"как сочетать\" },\n  \"colorRules\": \"2-3 предложения о цвете текста на разном фоне\",\n  \"layouts\": [\n    { \"name\": \"имя\", \"where\": \"где текст в кадре\", \"typography\": \"как оформлен набор: кегли, выделения, разрядка, выключка\", \"accent\": \"#hex акцент этого слайда\" }\n  ],\n  \"devices\": [\"приём 1\", \"приём 2\", \"приём 3\"],\n  \"tone\": \"интонация\",\n  \"avoid\": [\"чего не делать 1\", \"чего не делать 2\"]\n}\n\nВ layouts РОВНО 6 элементов, все разные и по месту, и по набору, и по цвету."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "maxOutputTokens": 2500,
+          "temperature": 0.4
+        }
+      },
+      "id": "164281f8-f29a-46c4-85b7-9d1e4f8895a4",
+      "name": "Сварить стиль-гайд7",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        29264,
+        62976
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Hcmpw0cyYJPjvGRJ",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "gOSNkKNitLKWgzvT",
+          "mode": "list",
+          "cachedResultName": "carousel_memory",
+          "cachedResultUrl": "/projects/OLruYDgw34sjsX25/datatables/gOSNkKNitLKWgzvT"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "kind",
+              "keyValue": "STYLE"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "kind": "STYLE",
+            "payload": "={{ (() => { const j = $json; const t = j?.content?.parts?.[0]?.text ?? j?.text ?? ''; return String(t).replace(/```json|```/g, '').trim(); })() }}",
+            "usedAt": "={{ $now.format('yyyy-LL-dd HH:mm') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "hook",
+              "displayName": "hook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "theme",
+              "displayName": "theme",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "usedAt",
+              "displayName": "usedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "261c6ded-a5e6-41c5-aa75-6923a5c34822",
+      "name": "Запомнить стиль7",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        29504,
+        62976
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "gOSNkKNitLKWgzvT",
+          "mode": "list",
+          "cachedResultName": "carousel_memory",
+          "cachedResultUrl": "/projects/OLruYDgw34sjsX25/datatables/gOSNkKNitLKWgzvT"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "kind",
+              "keyValue": "HOOK"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "dd60a27c-7492-455a-9d40-7680d6c3d4be",
+      "name": "Прошлые хуки7",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        29744,
+        62800
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "limit": 40,
+        "filter": {
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "={{ $('Настройки7').first().json.photoFolderId }}"
+          },
+          "whatToSearch": "files",
+          "includeTrashed": false
+        },
+        "options": {
+          "fields": [
+            "id",
+            "name"
+          ]
+        }
+      },
+      "id": "2b6e9655-3753-47bf-a459-4241c6b896fa",
+      "name": "Найти фото Осетии7",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        29984,
+        62800
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "8YEqzTbN0jDfKJq",
+          "name": "Gogas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "type": "random"
+      },
+      "id": "85747fa0-e5e4-4a9d-8801-64eb3572b33a",
+      "name": "Перемешать фото7",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        30224,
+        62800
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": "={{ $('Настройки7').first().json.slideCount }}"
+      },
+      "id": "aa6b8df9-0bfc-4258-b5c5-ebd48dc12d80",
+      "name": "Взять нужное число7",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        30464,
+        62800
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview",
+          "cachedResultName": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Ты копирайтер, который ведёт инстаграм небольшого гостевого дома. Пишешь как живой человек, а не как бренд.\n\nПРОЕКТ:\n{{ $('Настройки7').first().json.business }}\n\nСТИЛЬ-ГАЙД (визуальный, для тона):\n{{ $('Есть стиль-гайд?7').first().json.payload || $('Запомнить стиль7').first().json.payload }}\n\nУЖЕ ИСПОЛЬЗОВАННЫЕ ХУКИ — НЕ ПОВТОРЯТЬ НИ ОДИН, даже перефразированно:\n{{ $('Прошлые хуки7').all().map(i => '· ' + (i.json.hook || '')).filter(s => s.length > 3).join('\\n') || '(пока ни одного)' }}\n\nЗАДАЧА: придумай карусель из {{ $('Настройки7').first().json.slideCount }} слайдов.\n\nСТРУКТУРА:\nСлайд 1 — ХУК целиком, без продолжения на следующем слайде.\nСлайды 2..N-1 — развитие истории, ОДНА мысль на слайд, одной короткой фразой. Не абзац, не перечисление.\nСлайд N — призыв приехать к нам на дачу, тёплый приём.\n\nПРАВИЛА ХУКА:\n— В нём есть другой человек и его реакция. «Гостья спросила, где тут вайфай» работает. «Красивая природа Осетии» — нет.\n— Конкретная деталь вместо общего слова: не «вкусная еда», а «третий пирог за вечер».\n— Не длиннее 9 слов.\n— Без вопросов в лоб («Хотите отдохнуть?»), без «топ-5», без «представьте себе».\n\nКАК ПИСАТЬ ТЕКСТ:\n— Короткие фразы. Разговорная интонация. Можно неполные предложения.\n— Никаких «погрузитесь в атмосферу», «незабываемые впечатления», «райский уголок», «жемчужина Кавказа», «оживает», «манит», «дарит».\n— Никаких восклицательных знаков и эмодзи.\n— Пиши от первого лица хозяев: мы, у нас, к нам.\n— Детали конкретные: сколько минут ехать, что на столе, во сколько садится солнце.\n\nОтвечай ТОЛЬКО валидным JSON без markdown и пояснений:\n{\n  \"theme\": \"о чём эта карусель, 3-5 слов\",\n  \"hook\": \"текст хука для слайда 1\",\n  \"slides\": [\n    { \"kicker\": \"2-3 слова капсом\", \"text\": \"одна короткая фраза, до 90 символов\", \"accentWord\": \"одно слово из text, которое надо выделить размером или цветом\" }\n  ],\n  \"caption\": \"подпись к посту, 3-4 предложения, тот же живой тон\",\n  \"hashtags\": [\"без решётки\", \"максимум 5\"]\n}\n\nВ массиве slides должно быть ровно {{ $('Настройки7').first().json.slideCount }} элементов. Первый — с хуком.\n\nВАЖНО ПРО ФОРМАТ: начни ответ сразу с символа { и закончи символом }. Никакого текста до или после. Никаких ``` . Внутри строк не используй двойные кавычки и переносы строк — только обычный текст. Текст слайда — НЕ ДЛИННЕЕ 90 символов. Это одна короткая фраза, максимум две. Слайд читают полсекунды на ходу. Подпись к посту — не длиннее 400."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "maxOutputTokens": 8000,
+          "temperature": 1.15
+        }
+      },
+      "id": "e263c35f-4be9-4fa1-b801-3ca07a658171",
+      "name": "Придумать карусель7",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        30704,
+        62800
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Hcmpw0cyYJPjvGRJ",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst txt = raw?.content?.parts?.[0]?.text\n  ?? raw?.candidates?.[0]?.content?.parts?.[0]?.text\n  ?? raw?.text ?? raw?.output ?? '';\n\nlet s = String(txt).replace(/```json/gi, '').replace(/```/g, '').trim();\nconst start = s.indexOf('{');\nif (start === -1) throw new Error('В ответе модели нет JSON. Пришло: ' + s.slice(0, 400));\ns = s.slice(start);\n\nfunction repair(str) {\n  try { return JSON.parse(str); } catch (e) {}\n  let depth = 0, inStr = false, esc = false, end = -1;\n  for (let i = 0; i < str.length; i++) {\n    const c = str[i];\n    if (esc) { esc = false; continue; }\n    if (c === '\\\\') { esc = true; continue; }\n    if (c === '\"') { inStr = !inStr; continue; }\n    if (inStr) continue;\n    if (c === '{') depth++;\n    else if (c === '}') { depth--; if (depth === 0) { end = i; break; } }\n  }\n  if (end > 0) { try { return JSON.parse(str.slice(0, end + 1)); } catch (e) {} }\n  let d2 = 0, a2 = 0, is2 = false, es2 = false;\n  for (let i = 0; i < str.length; i++) {\n    const c = str[i];\n    if (es2) { es2 = false; continue; }\n    if (c === '\\\\') { es2 = true; continue; }\n    if (c === '\"') { is2 = !is2; continue; }\n    if (is2) continue;\n    if (c === '{') d2++; else if (c === '}') d2--;\n    else if (c === '[') a2++; else if (c === ']') a2--;\n  }\n  let r = str;\n  if (is2) r += '\"';\n  r = r.replace(/,\\s*$/, '').replace(/:\\s*$/, ': \"\"');\n  for (let i = 0; i < a2; i++) r += ']';\n  for (let i = 0; i < d2; i++) r += '}';\n  try { return JSON.parse(r); } catch (e) {}\n  const lastObj = str.lastIndexOf('},');\n  if (lastObj > 0) {\n    let r2 = str.slice(0, lastObj + 1);\n    let d3 = 0, a3 = 0, is3 = false, es3 = false;\n    for (let i = 0; i < r2.length; i++) {\n      const c = r2[i];\n      if (es3) { es3 = false; continue; }\n      if (c === '\\\\') { es3 = true; continue; }\n      if (c === '\"') { is3 = !is3; continue; }\n      if (is3) continue;\n      if (c === '{') d3++; else if (c === '}') d3--;\n      else if (c === '[') a3++; else if (c === ']') a3--;\n    }\n    for (let i = 0; i < a3; i++) r2 += ']';\n    for (let i = 0; i < d3; i++) r2 += '}';\n    try { return JSON.parse(r2); } catch (e) {}\n  }\n  throw new Error('JSON не читается. Длина ответа ' + str.length + '. Начало: ' + str.slice(0, 250));\n}\n\nconst plan = repair(s);\nlet slides = Array.isArray(plan.slides) ? plan.slides : [];\nslides = slides.filter(x => x && (x.text || x.kicker));\nif (!slides.length) throw new Error('Нет слайдов. Поля ответа: ' + Object.keys(plan).join(', '));\n\n// стиль-гайд: раскладки и шрифты\nlet guide = {};\ntry {\n  const g = $('Есть стиль-гайд?7').first().json.payload\n    || $('Запомнить стиль7').first().json.payload || '';\n  const gs = String(g).replace(/```json|```/g, '').trim();\n  const ga = gs.indexOf('{'), gb = gs.lastIndexOf('}');\n  if (ga !== -1) guide = JSON.parse(gs.slice(ga, gb + 1));\n} catch (e) {}\nconst layouts = Array.isArray(guide.layouts) && guide.layouts.length\n  ? guide.layouts\n  : [{name:'низ',where:'нижняя треть',typography:'крупно, одно слово курсивом',accent:'#B8863F'},\n     {name:'верх',where:'верхняя треть поверх неба',typography:'средний кегль, широкая разрядка',accent:'#E8E2D2'},\n     {name:'центр',where:'по центру поверх неба',typography:'очень крупно, две строки разного кегля',accent:'#FFFFFF'},\n     {name:'карточка',where:'кремовая карточка справа',typography:'мелко, выключка влево, линейка сверху',accent:'#5C6247'},\n     {name:'колонка',where:'узкая колонка у левого края',typography:'вертикальный ритм, слово на строку',accent:'#C4914A'},\n     {name:'воздух',where:'низ, много пустого места',typography:'мелко, максимум воздуха',accent:'#9A9384'}];\nconst fonts = guide.fonts || {};\nconst colorRules = guide.colorRules || '';\n\nconst photos = $('Взять нужное число7').all().map(i => i.json).filter(p => p && p.id);\nif (!photos.length) throw new Error('В папке нет фото — проверь photoFolderId в Настройках');\n\nreturn slides.map((sl, idx) => ({\n  json: {\n    index: idx + 1,\n    total: slides.length,\n    isFirst: idx === 0,\n    isLast: idx === slides.length - 1,\n    kicker: String(sl.kicker || '').toUpperCase().slice(0, 30),\n    text: String(sl.text || '').replace(/\\s+/g, ' ').trim(),\n    theme: String(plan.theme || ''),\n    hook: String(plan.hook || ''),\n    caption: String(plan.caption || ''),\n    hashtags: Array.isArray(plan.hashtags) ? plan.hashtags.join(' ') : String(plan.hashtags || ''),\n    photoId: photos[idx % photos.length].id,\n    photoName: photos[idx % photos.length].name || '',\n    layoutName: String(layouts[idx % layouts.length]?.name || ''),\n    layoutWhere: String(layouts[idx % layouts.length]?.where || layouts[idx % layouts.length]?.recipe || ''),\n    layoutType: String(layouts[idx % layouts.length]?.typography || ''),\n    layoutAccent: String(layouts[idx % layouts.length]?.accent || (guide.palette && guide.palette.accent) || '#B8863F'),\n    accentWord: String(sl.accentWord || ''),\n    fontDisplay: String(fonts.display || 'high-contrast serif'),\n    fontBody: String(fonts.body || 'clean grotesque sans'),\n    colorRules: String(colorRules)\n  }\n}));"
+      },
+      "id": "824b04a3-3f07-4a00-96d7-cacb6312ee93",
+      "name": "Разобрать план7",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        30944,
+        62800
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "gOSNkKNitLKWgzvT",
+          "mode": "list",
+          "cachedResultName": "carousel_memory",
+          "cachedResultUrl": "/projects/OLruYDgw34sjsX25/datatables/gOSNkKNitLKWgzvT"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "kind": "HOOK",
+            "hook": "={{ $json.hook }}",
+            "theme": "={{ $json.theme }}",
+            "usedAt": "={{ $now.format('yyyy-LL-dd HH:mm') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "hook",
+              "displayName": "hook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "theme",
+              "displayName": "theme",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "usedAt",
+              "displayName": "usedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "7cb83f27-253d-4c58-ba2d-a38151bfdff2",
+      "name": "Запомнить хук7",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        30944,
+        62992
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Разобрать план7').item.json.photoId }}"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        }
+      },
+      "id": "9d546953-86ec-4359-8961-b6a43df5fadb",
+      "name": "Скачать фото слайда7",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        31184,
+        62800
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "8YEqzTbNc0jDfKJq",
+          "name": "Gogas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "limit": 8,
+        "filter": {
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "={{ $('Настройки7').first().json.refFolderId }}"
+          },
+          "whatToSearch": "files",
+          "includeTrashed": false
+        },
+        "options": {
+          "fields": [
+            "id",
+            "name"
+          ]
+        }
+      },
+      "id": "a0601d93-4b2c-4a76-8d41-8f7896904299",
+      "name": "Референсы из папки1",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        28544,
+        62976
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "8YEqzTbNc0jDfKJq",
+          "name": "Gogas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Настройки7').first().json.chatId }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "={{ $('Разобрать план7').item.json.index }} / {{ $('Разобрать план7').item.json.total }} · {{ $('Разобрать план7').first().json.theme }}"
+        }
+      },
+      "id": "1a8363d1-5908-4b13-ac4b-a70ae80a0af7",
+      "name": "Прислать слайд7",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        31904,
+        62800
+      ],
+      "webhookId": "08126066-0000-4000-8000-00000000000a",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "telegramApi": {
+          "id": "p5uCTYucn36UdZdM",
+          "name": "Carousel Oss"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Настройки7').first().json.chatId }}",
+        "text": "=Подпись к посту:\n\n{{ $('Разобрать план7').first().json.caption }}\n\n{{ $('Разобрать план7').first().json.hashtags.split(' ').filter(h=>h).map(h => '#' + h).join(' ') }}",
+        "additionalFields": {}
+      },
+      "id": "b845ca5a-a411-4d20-b431-278efcdf48c0",
+      "name": "Прислать подпись7",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        32144,
+        62800
+      ],
+      "webhookId": "28221548-0000-4000-8000-00000000000a",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "p5uCTYucn36UdZdM",
+          "name": "Carousel Oss"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const layouts = ['lower-third','upper-sky','center','card-right','left-column','airy-bottom'];\nconst kitMap = { A:'editorial-dark', B:'cream-paper', C:'olive-editorial', D:'cold-haze', E:'ochre-sand' };\nlet kitId = 'editorial-dark';\ntry {\n  const g = $('Есть стиль-гайд?7').first().json.payload || $('Запомнить стиль7').first().json.payload || '';\n  const gs = String(g).replace(/```json|```/g, '').trim();\n  const a = gs.indexOf('{'), b = gs.lastIndexOf('}');\n  if (a >= 0 && b > a) { const o = JSON.parse(gs.slice(a, b + 1)); const L = String(o.setName || '').match(/[A-E]/); if (L && kitMap[L[0]]) kitId = kitMap[L[0]]; }\n} catch (e) {}\nconst out = [];\nfor (let i = 0; i < $input.all().length; i++) {\n  const item = $input.all()[i]; const j = item.json;\n  const bin = item.binary && item.binary.data;\n  let photoDataUrl = '';\n  if (bin) { const buf = await this.helpers.getBinaryDataBuffer(i, 'data'); photoDataUrl = `data:${bin.mimeType || 'image/jpeg'};base64,${buf.toString('base64')}`; }\n  out.push({ json: {\n    kitId,\n    layoutId: layouts[(Number(j.index) - 1) % layouts.length],\n    kicker: j.kicker, text: j.text, accentWord: j.accentWord,\n    index: j.index, total: j.total, theme: j.theme,\n    photoDataUrl\n  } });\n}\nreturn out;"
+      },
+      "id": "11110000-0000-4000-8000-prepare000001",
+      "name": "Подготовить запрос",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        31424,
+        62800
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR-STUDIO-DOMAIN/api/render-slide",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ kitId: $json.kitId, layoutId: $json.layoutId, kicker: $json.kicker, text: $json.text, accentWord: $json.accentWord, index: $json.index, total: $json.total, theme: $json.theme, photoDataUrl: $json.photoDataUrl }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "id": "22220000-0000-4000-8000-render000001",
+      "name": "Рендер слайда",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        31664,
+        62800
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Скачать референс из папки": {
+      "main": [
+        [
+          {
+            "node": "Разобрать референс7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Настройки7": {
+      "main": [
+        [
+          {
+            "node": "Apify: дизайн-референсы4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Есть стиль-гайд?7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: дизайн-референсы4": {
+      "main": [
+        [
+          {
+            "node": "Достать ссылки4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Достать ссылки4": {
+      "main": [
+        [
+          {
+            "node": "Отсеять виденное4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Отсеять виденное4": {
+      "main": [
+        [
+          {
+            "node": "Есть новые?4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Есть новые?4": {
+      "main": [
+        [
+          {
+            "node": "Перемешать4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Перемешать4": {
+      "main": [
+        [
+          {
+            "node": "Взять лучшие4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Взять лучшие4": {
+      "main": [
+        [
+          {
+            "node": "Это дизайн?4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Скачать референс11": {
+      "main": [
+        [
+          {
+            "node": "Сохранить в папку4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Это дизайн?4": {
+      "main": [
+        [
+          {
+            "node": "Разобрать оценку4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Разобрать оценку4": {
+      "main": [
+        [
+          {
+            "node": "Только годные4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Только годные4": {
+      "main": [
+        [
+          {
+            "node": "Скачать референс11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Сохранить в папку4": {
+      "main": [
+        [
+          {
+            "node": "Отчёт о сборе4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Есть стиль-гайд?7": {
+      "main": [
+        [
+          {
+            "node": "Стиль уже разобран?7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Стиль уже разобран?7": {
+      "main": [
+        [
+          {
+            "node": "Прошлые хуки7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Референсы из папки1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Разобрать референс7": {
+      "main": [
+        [
+          {
+            "node": "Сварить стиль-гайд7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Сварить стиль-гайд7": {
+      "main": [
+        [
+          {
+            "node": "Запомнить стиль7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Запомнить стиль7": {
+      "main": [
+        [
+          {
+            "node": "Прошлые хуки7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Прошлые хуки7": {
+      "main": [
+        [
+          {
+            "node": "Найти фото Осетии7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Найти фото Осетии7": {
+      "main": [
+        [
+          {
+            "node": "Перемешать фото7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Перемешать фото7": {
+      "main": [
+        [
+          {
+            "node": "Взять нужное число7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Взять нужное число7": {
+      "main": [
+        [
+          {
+            "node": "Придумать карусель7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Придумать карусель7": {
+      "main": [
+        [
+          {
+            "node": "Разобрать план7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Разобрать план7": {
+      "main": [
+        [
+          {
+            "node": "Скачать фото слайда7",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Запомнить хук7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Прислать слайд7": {
+      "main": [
+        [
+          {
+            "node": "Прислать подпись7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Референсы из папки1": {
+      "main": [
+        [
+          {
+            "node": "Скачать референс из папки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Скачать фото слайда7": {
+      "main": [
+        [
+          {
+            "node": "Подготовить запрос",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Подготовить запрос": {
+      "main": [
+        [
+          {
+            "node": "Рендер слайда",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Рендер слайда": {
+      "main": [
+        [
+          {
+            "node": "Прислать слайд7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "255f7d6994d64e9e2c963d3973ea7573c1473f3f490610436760383b2a761c42"
+  },
+  "name": "Карусель: референсы + стиль-гайд + рендер через Carousel Studio",
+  "active": false
+}
